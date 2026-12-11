@@ -3,7 +3,7 @@ from collections.abc import Callable
 
 def Montecarlo(Function: Callable, 
                Variables: list[list[str, float|float,float|list[float] ]], 
-               rng: np.random.Generator ,
+               rng: np.random.Generator,
                N_length: int
                ) -> np.ndarray:
     """
@@ -23,7 +23,7 @@ def Montecarlo(Function: Callable,
     
     
     """
-    Function_input = np.zeros(len(Variables),N_length)
+    Function_input = np.zeros((len(Variables),N_length))
 
     for i in range(len(Variables)):
         Type,*Values = Variables[i] #Values differ for each type
