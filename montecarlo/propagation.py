@@ -1,7 +1,7 @@
 import numpy as np
+from collections.abc import Callable
 
-
-def Montecarlo(Function: function, 
+def Montecarlo(Function: Callable, 
                Variables: list[list[str, float|float,float|list[float] ]], 
                rng: np.random.Generator ,
                N_length: int
