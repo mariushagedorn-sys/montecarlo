@@ -48,6 +48,11 @@ def Montecarlo(Function: Callable,
                 raise ValueError("Empirical must have only one value in Values, a list of measured floats")
             Function_input[i,:] = rng.choice(*Values,size=N_length)
 
+        if Type == "uniform": #List[..., (str,float,float), ...]
+            if len(Values) != 2:
+                raise ValueError("Uniform must have start and stop inputs.")
+            Function_input[i,:] = rng.uniform(*Values,size=N_length)
+
     Output = np.zeros(N_length)
 
     for i in range(N_length): #Expects function to only take float inputs
