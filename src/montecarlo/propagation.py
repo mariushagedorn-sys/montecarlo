@@ -1,5 +1,50 @@
 import numpy as np
 from collections.abc import Callable
+from typing import Any
+
+class RandomInput:
+    """Basic class for representing random variables""" 
+    def sample(self, rng: np.random.Generator) -> Any:
+        ...
+
+class Model(RandomInput):
+    """Model accepts things that rng can be called on"""
+    def __init__(self, model: Callable[[np.random.Generator], Any]) -> None:
+        self.model = model
+
+    def sample(self, rng: np.random.Generator) -> Any:
+        return self.model(rng)
+
+class Constant(RandomInput):
+    """Just need some value and will always return it upon calling sample"""
+    def __init__(self, value: Any):
+        self.value = value
+    def sample(self, rng:  np.random.Generator) -> Any:
+        return self.value
+
+class Emperical(RandomInput):
+    """Give any list or tuple or array and gets the back at random"""
+    def __init__(self, samples: list[Any]):
+        self.samples = samples
+    def sample(self, rng:  np.random.Generator) -> Any:
+        return rng.choice(self.samples)
+
+class Normal(RandomInput):
+    """Normal distribution return"""
+    def __init__(self, mean, std):
+        self.mean = mean
+        self.std = std
+    def sample(self, rng:  np.random.Generator) -> float:
+        return rng.normal(self.mean,self.std)
+
+class Uniform(RandomInput):
+    """Normal distribution return"""
+    def __init__(self, low, high):
+        self.low = low
+        self.high = high
+    def sample(self, rng:  np.random.Generator) -> float:
+        return rng.uniform(self.low,self.high)      
+
 
 def Montecarlo(Function: Callable, 
                Variables: list[list[str, float|float,float|list[float] ]], 
